@@ -807,3 +807,49 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   .hero-countdown-grid strong {font-size:clamp(19px,5.4vw,23px)}
   .hero-countdown-grid small {font-size:7px}
 }
+
+/* About KLBB: editorial festival section after the aftermovie. */
+.about-klbb {z-index:8;margin-top:-30px;padding:145px 0 155px;overflow:hidden;color:#fff;
+  background:linear-gradient(160deg,#1d53ad 0%,#163d8b 55%,#102e73 100%);
+  clip-path:polygon(0 42px,100% 0,100% 100%,0 100%)}
+.about-klbb::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 14% 28%,#32b8ff36,transparent 44%),url("assets/hero-texture.webp") center/cover;
+  opacity:.25}
+.about-klbb-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(35px,6vw,90px);align-items:start}
+.about-klbb-heading {position:relative;padding-top:12px}
+.about-klbb-kicker {margin:0 0 28px;color:#ffe52c;font:700 11px/1.5 "Sora",sans-serif;letter-spacing:.1em}
+.about-klbb h2 {margin:0;font:800 clamp(56px,7.3vw,114px)/.93 "Sora",sans-serif;letter-spacing:-.075em}
+.about-klbb h2 span {display:block;color:#ffe52c;text-shadow:6px 7px 0 #ff3288}
+.about-klbb-since {display:inline-flex;align-items:center;gap:10px;margin-top:42px;padding:12px 16px;
+  background:#ff3288;box-shadow:5px 5px 0 #ffe52c;color:#fff;font:800 12px/1 "Sora",sans-serif;transform:rotate(-4deg)}
+.about-klbb-since strong {font-size:25px}
+.about-klbb-copy {max-width:620px;padding-top:6px;font:500 15px/1.85 "Sora",sans-serif;color:#e7efff}
+.about-klbb-copy p {margin:0 0 20px}
+.about-klbb-copy .about-klbb-lead {font-size:clamp(17px,1.65vw,23px);font-weight:700;line-height:1.55;color:#fff}
+.about-klbb-copy strong {color:#ffe52c}
+.about-klbb-copy .about-klbb-closing {margin-top:28px;font-weight:800;color:#fff}
+.about-klbb-copy .about-klbb-hashtag {margin:25px 0 0;color:#ffe52c;font-size:17px;font-weight:800;letter-spacing:-.04em}
+.about-klbb-spark {position:absolute;z-index:0;width:clamp(40px,6vw,85px);pointer-events:none;animation:hero-spark-bob 4.5s ease-in-out infinite}
+.about-klbb-spark-left {left:3%;bottom:16%}
+.about-klbb-spark-right {right:4%;top:16%;animation-delay:-1.8s}
+@media (max-width:900px) {
+  .about-klbb {padding:110px 0 120px}
+  .about-klbb-inner {grid-template-columns:1fr;gap:35px}
+  .about-klbb h2 {font-size:clamp(53px,10vw,78px)}
+  .about-klbb-since {margin-top:25px}
+  .about-klbb-copy {max-width:720px}
+}
+@media (max-width:600px) {
+  .about-klbb {margin-top:-20px;padding:96px 0 100px;clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}
+  .about-klbb-inner {gap:30px}
+  .about-klbb-kicker {font-size:9px;margin-bottom:18px}
+  .about-klbb h2 {font-size:clamp(48px,12vw,70px)}
+  .about-klbb h2 span {text-shadow:4px 5px 0 #ff3288}
+  .about-klbb-since {margin-top:22px;padding:10px 12px;font-size:10px}
+  .about-klbb-since strong {font-size:20px}
+  .about-klbb-copy {font-size:13px;line-height:1.8}
+  .about-klbb-copy .about-klbb-lead {font-size:16px;line-height:1.6}
+  .about-klbb-spark-left {bottom:4%;left:4%;width:35px}
+  .about-klbb-spark-right {right:3%;top:7%;width:42px}
+}
+@media (prefers-reduced-motion:reduce) {.about-klbb-spark {animation:none}}
