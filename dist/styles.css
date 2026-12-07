@@ -821,11 +821,12 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 .about-klbb h2.reveal {transition-delay:.11s}
 .about-klbb-since.reveal {transition-delay:.2s}
 .about-klbb-copy.reveal {transition-delay:.29s}
-.about-klbb-photo.reveal {opacity:1;transform:none;clip-path:inset(0 100% 0 0);
-  transition:clip-path 1.15s cubic-bezier(.2,.8,.2,1)}
-.about-klbb-photo.reveal.is-visible {clip-path:inset(0)}
-.about-klbb-photo img {transform:scale(1.09);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.about-klbb-photo.is-visible img {transform:scale(1)}
+.about-klbb-photo.reveal {opacity:1;transform:none}
+.about-klbb-photo img {clip-path:inset(0 100% 0 0);transform:scale(1.09);
+  transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.about-klbb-photo.is-visible img {clip-path:inset(0);transform:scale(1)}
+.about-klbb-photo figcaption {opacity:0;transform:translateY(8px);transition:opacity .45s .65s,transform .45s .65s}
+.about-klbb-photo.is-visible figcaption {opacity:1;transform:none}
 @media (max-width:900px) {
   .about-klbb {padding:95px 0 88px}
   .about-klbb-layout {grid-template-columns:1fr;gap:27px}
@@ -853,7 +854,8 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   .about-klbb-finale span {display:block;margin-top:12px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce) {
-  .about-klbb-photo.reveal {clip-path:none;transition:none}
-  .about-klbb-photo img {transform:none;transition:none}
+  .about-klbb-photo.reveal {opacity:1}
+  .about-klbb-photo img {clip-path:none;transform:none;transition:none}
+  .about-klbb-photo figcaption {opacity:1;transform:none;transition:none}
   .about-klbb .reveal {transition:none;transition-delay:0s}
 }
