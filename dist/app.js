@@ -400,4 +400,24 @@
 
   }
 
+  // KLBB countdown: target is the start of 27 February in Jakarta (not gate-opening time).
+  const heroCountdown = document.getElementById("heroCountdown");
+  if (heroCountdown) {
+    const target = new Date(heroCountdown.dataset.target).getTime();
+    const units = ["days", "hours", "minutes", "seconds"]
+      .map((name) => heroCountdown.querySelector('[data-countdown="' + name + '"]'));
+    const updateCountdown = () => {
+      let left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const values = [Math.floor(left / 86400), Math.floor(left / 3600) % 24,
+        Math.floor(left / 60) % 60, left % 60];
+      units.forEach((element, i) => { element.textContent = String(values[i]).padStart(2, "0"); });
+      if (!left) {
+        heroCountdown.querySelector(".hero-countdown-kicker").textContent = "✳ HARI FESTIVAL TIBA";
+        clearInterval(timer);
+      }
+    };
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  }
+
 })();
