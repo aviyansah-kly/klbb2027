@@ -776,11 +776,12 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 }
 
 
-/* Countdown styled as four yellow festival digits, centered in Hero. */
+/* Hero: countdown directly above the ticket action. */
 .hero-figma {height:clamp(950px,68vw,1050px)}
-.hero-countdown {position:absolute;z-index:11;left:50%;bottom:clamp(28px,4vw,54px);
-  width:max-content;max-width:calc(100% - 24px);transform:translateX(-50%);text-align:center;
-  color:#fff;font-family:"Sora",sans-serif;pointer-events:none}
+.hero-bottom-actions {position:absolute;z-index:12;left:50%;bottom:42px;
+  display:flex;flex-direction:column;align-items:center;gap:19px;width:max-content;
+  max-width:calc(100% - 24px);transform:translateX(-50%)}
+.hero-countdown {text-align:center;color:#fff;font-family:"Sora",sans-serif;pointer-events:none}
 .hero-countdown-kicker {margin:0 0 13px;font:700 clamp(15px,1.25vw,19px)/1.3 "Sora",sans-serif}
 .hero-countdown-grid {display:flex;align-items:flex-start;justify-content:center;gap:8px}
 .hero-countdown-grid>span {display:flex;align-items:center;flex-direction:column;gap:8px}
@@ -789,69 +790,54 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   color:#184494;font:800 33px/1 "Sora",sans-serif;font-variant-numeric:tabular-nums}
 .hero-countdown-grid small {color:#fff;font:800 10px/1.2 "Sora",sans-serif;letter-spacing:.06em}
 .hero-countdown-grid>i {font:800 29px/70px "Sora",sans-serif;font-style:normal;color:#ffe52c}
-
-/* About KLBB: an editorial festival poster between video and lineup. */
-.about-klbb {z-index:8;margin-top:-28px;padding:140px 0 120px;overflow:hidden;
-  background:#ffe52c;color:#152d80;clip-path:polygon(0 42px,100% 0,100% 100%,0 100%)}
-.about-klbb::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 2% 20%,#fff8bdc7,transparent 40%),radial-gradient(ellipse at 100% 85%,#ff77a34a,transparent 36%)}
-.about-klbb-layout {display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:start;gap:clamp(42px,6vw,95px)}
-.about-klbb-heading {position:relative;min-width:0;padding-top:6px}
-.about-klbb-kicker {margin:0 0 27px;font:800 12px/1.5 "Sora",sans-serif;letter-spacing:.09em}
-.about-klbb h2 {margin:0;font:800 clamp(53px,7.1vw,106px)/.93 "Sora",sans-serif;letter-spacing:-.078em}
-.about-klbb h2>span {display:block;color:#ff3288;text-shadow:5px 6px 0 #153681}
-.about-klbb-dot {color:#fff}
-.about-klbb-since {display:inline-flex;align-items:center;gap:16px;margin-top:40px;padding:12px 16px;
-  background:#17449b;box-shadow:6px 7px 0 #ff3288;color:#fff;transform:rotate(-3deg)}
-.about-klbb-since span {max-width:65px;font:800 10px/1.2 "Sora",sans-serif;letter-spacing:.04em}
-.about-klbb-since strong {font:800 35px/1 "Sora",sans-serif}
-.about-klbb-words {margin:36px 0 0;font:800 11px/1.6 "Sora",sans-serif;letter-spacing:.03em}
-.about-klbb-words b {padding:0 5px;color:#ff3288}
-.about-klbb-copy {max-width:660px;font:500 15px/1.85 "Sora",sans-serif}
-.about-klbb-copy p {margin:0 0 20px}
-.about-klbb-copy .about-klbb-lead {margin:0 0 28px;font:800 clamp(18px,1.6vw,23px)/1.55 "Sora",sans-serif;letter-spacing:-.04em}
-.about-klbb-copy strong {font-weight:800;color:#ef2a7b}
-.about-klbb-finale {display:flex;justify-content:space-between;align-items:center;gap:24px;
-  margin-top:57px;padding:27px 33px;background:#153681;box-shadow:9px 9px 0 #ff3288;color:#fff;transform:rotate(-.65deg)}
-.about-klbb-finale p {max-width:710px;margin:0;font:700 clamp(18px,2.1vw,28px)/1.45 "Sora",sans-serif;letter-spacing:-.04em}
-.about-klbb-finale strong,.about-klbb-finale span {color:#ffe52c}
-.about-klbb-finale span {flex-shrink:0;font:800 17px/1.2 "Sora",sans-serif}
-.about-klbb-spark {position:absolute;z-index:0;width:clamp(35px,5vw,68px);pointer-events:none;animation:hero-spark-bob 4.5s ease-in-out infinite}
-.about-klbb-spark-left {left:2%;bottom:14%}
-.about-klbb-spark-right {right:2%;top:13%;animation-delay:-2s}
+.hero-bottom-actions .hero-ticket-sticker {position:relative;top:auto;left:auto;right:auto;bottom:auto;
+  width:auto;height:auto;min-width:0;max-width:none;min-height:52px;
+  margin:0;transform:rotate(-2deg)}
+.hero-bottom-actions .hero-ticket-sticker:hover {transform:translateY(-4px) rotate(0)}
+/* About KLBB: clear typography and restrained editorial layout. */
+.about-klbb {z-index:8;margin-top:-28px;padding:115px 0 105px;overflow:hidden;
+  background:#ffe52c;color:#152d80;clip-path:polygon(0 35px,100% 0,100% 100%,0 100%)}
+.about-klbb-layout {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(40px,6vw,90px);align-items:start}
+.about-klbb-heading {min-width:0;padding-top:4px}
+.about-klbb-kicker {margin:0 0 18px;font:600 12px/1.5 "Sora",sans-serif;letter-spacing:.01em}
+.about-klbb h2 {margin:0 0 22px;font:700 clamp(42px,5.1vw,70px)/1.1 "Sora",sans-serif;letter-spacing:-.055em}
+.about-klbb-since {margin:0;color:#31529a;font:600 15px/1.6 "Sora",sans-serif}
+.about-klbb-copy {max-width:680px;font:400 14px/1.85 "Sora",sans-serif}
+.about-klbb-copy p {margin:0 0 19px}
+.about-klbb-copy .about-klbb-lead {margin-bottom:24px;font:600 clamp(17px,1.45vw,20px)/1.65 "Sora",sans-serif;letter-spacing:-.025em}
+.about-klbb-copy strong {font-weight:700}
+.about-klbb-finale {display:flex;align-items:center;justify-content:space-between;gap:25px;
+  margin-top:52px;padding-top:26px;border-top:2px solid #152d80}
+.about-klbb-finale p {margin:0;max-width:800px;font:600 clamp(17px,1.7vw,22px)/1.5 "Sora",sans-serif;letter-spacing:-.02em}
+.about-klbb-finale span {flex-shrink:0;color:#d72d75;font:700 16px/1.3 "Sora",sans-serif}
 @media (max-width:900px) {
   .hero-figma {height:1000px}
-  .about-klbb {padding:115px 0 105px}
-  .about-klbb-layout {grid-template-columns:1fr;gap:38px}
-  .about-klbb h2 {font-size:clamp(58px,9vw,83px)}
-  .about-klbb-since {margin-top:27px}
-  .about-klbb-words {margin-top:28px}
-  .about-klbb-copy {max-width:750px}
+  .hero-bottom-actions {bottom:52px}
+  .about-klbb {padding:95px 0 90px}
+  .about-klbb-layout {grid-template-columns:1fr;gap:31px}
+  .about-klbb h2 {font-size:clamp(42px,7.5vw,62px);margin-bottom:13px}
+  .about-klbb-copy {max-width:730px}
 }
 @media (max-width:600px) {
   .hero-figma {height:clamp(870px,calc(420px + 125vw),1050px)}
-  .hero-countdown {bottom:clamp(155px,28vw,190px)}
+  .hero-bottom-actions {bottom:146px;gap:17px}
   .hero-countdown-kicker {font-size:13px;margin-bottom:12px}
   .hero-countdown-grid {gap:5px}
   .hero-countdown-grid strong {min-width:clamp(52px,14.8vw,62px);height:clamp(54px,14.8vw,62px);
     font-size:clamp(22px,6vw,29px);border-radius:8px;box-shadow:2px 3px 0 #ff3288}
   .hero-countdown-grid small {font-size:8px}
   .hero-countdown-grid>i {font-size:22px;line-height:60px}
-  .about-klbb {margin-top:-20px;padding:96px 0 88px;clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}
-  .about-klbb-layout {gap:38px}
-  .about-klbb-kicker {font-size:10px;margin-bottom:18px}
-  .about-klbb h2 {font-size:clamp(52px,12vw,70px)}
-  .about-klbb h2>span {text-shadow:4px 5px 0 #153681}
-  .about-klbb-since {margin-top:24px;padding:10px 13px;gap:10px}
-  .about-klbb-since strong {font-size:27px}
-  .about-klbb-words {margin-top:25px;font-size:10px}
-  .about-klbb-copy {font-size:13px;line-height:1.8}
+  .hero-bottom-actions .hero-ticket-sticker {min-height:52px;max-width:100%;padding:13px 21px}
+  .about-klbb {margin-top:-20px;padding:85px 0 82px;clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}
+  .about-klbb-layout {gap:24px}
+  .about-klbb-kicker {font-size:11px;margin-bottom:12px}
+  .about-klbb h2 {font-size:clamp(38px,10.5vw,52px);letter-spacing:-.045em;margin-bottom:12px}
+  .about-klbb-since {font-size:13px}
+  .about-klbb-copy {font-size:13px;line-height:1.78}
   .about-klbb-copy .about-klbb-lead {font-size:16px;line-height:1.6}
   .about-klbb-copy p {margin-bottom:16px}
-  .about-klbb-finale {margin-top:35px;padding:22px 18px;display:block;transform:none;box-shadow:6px 7px 0 #ff3288}
-  .about-klbb-finale p {font-size:17px}
-  .about-klbb-finale span {display:block;margin-top:18px;font-size:15px}
-  .about-klbb-spark-left {width:30px;bottom:4%}
-  .about-klbb-spark-right {width:39px;right:4%;top:8%}
+  .about-klbb-finale {display:block;margin-top:30px;padding-top:20px}
+  .about-klbb-finale p {font-size:16px}
+  .about-klbb-finale span {display:block;margin-top:12px;font-size:14px}
 }
-@media (prefers-reduced-motion:reduce) {.about-klbb-spark {animation:none}}
