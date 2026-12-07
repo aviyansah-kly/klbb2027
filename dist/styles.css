@@ -774,3 +774,36 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   .lineup-footer { flex-wrap:wrap; gap:14px; font-size:9px }
   .lineup-footer a { margin-left:auto }
 }
+
+/* Hero countdown – self-contained festival sticker, desktop layout unchanged. */
+.hero-countdown {
+  position:absolute;z-index:11;right:clamp(20px,4vw,60px);bottom:clamp(45px,7vw,100px);
+  width:min(390px,33%);padding:14px 18px 15px;pointer-events:none;
+  background:#091e63;border:2px solid #ffe52c;box-shadow:7px 8px 0 #ff3288;
+  color:#fff;font-family:"Sora",sans-serif;transform:rotate(-2deg);
+}
+.hero-countdown-kicker {display:block;font-size:11px;font-weight:800;letter-spacing:.07em;color:#ffe52c;text-align:center}
+.hero-countdown-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.hero-countdown-grid>span {min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hero-countdown-grid>span+span {border-left:1px solid #ffffff36}
+.hero-countdown-grid strong {font-size:clamp(24px,2.5vw,38px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.hero-countdown-grid small {font-size:9px;font-weight:700;letter-spacing:.08em;color:#b8d0ff}
+@media (min-width:601px) and (max-width:900px) {
+  .hero-figma {height:1000px}
+  .hero-countdown {right:50%;bottom:58px;width:min(400px,calc(100% - 42px));transform:translateX(50%) rotate(-2deg)}
+}
+@media (max-width:600px) {
+  .hero-figma {height:950px}
+  .hero-countdown {right:12px;bottom:130px;width:min(390px,calc(100% - 138px));padding:10px 9px 11px;box-shadow:4px 5px 0 #ff3288}
+  .hero-countdown-kicker {font-size:9px;letter-spacing:0}
+  .hero-countdown-grid {margin-top:7px}
+  .hero-countdown-grid strong {font-size:clamp(21px,5.9vw,29px)}
+  .hero-countdown-grid small {font-size:8px;letter-spacing:0}
+}
+@media (max-width:420px) {
+  .hero-figma {height:855px}
+  .hero-countdown {bottom:112px;width:calc(100% - 155px)}
+  .hero-countdown-kicker {font-size:8px}
+  .hero-countdown-grid strong {font-size:clamp(19px,5.4vw,23px)}
+  .hero-countdown-grid small {font-size:7px}
+}
