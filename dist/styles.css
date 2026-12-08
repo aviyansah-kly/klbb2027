@@ -778,7 +778,7 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 
 /* Hero: countdown directly above the ticket action. */
 .hero-figma {height:clamp(950px,68vw,1050px)}
-.hero-bottom-actions {position:absolute;z-index:12;left:50%;bottom:85px;
+.hero-bottom-actions {position:absolute;z-index:12;left:50%;bottom:60px;
   display:flex;flex-direction:column;align-items:center;gap:16px;width:max-content;
   max-width:calc(100% - 24px);transform:translateX(-50%)}
 .hero-countdown {text-align:center;color:#fff;font-family:"Sora",sans-serif;pointer-events:none}
@@ -796,7 +796,10 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 .hero-bottom-actions .hero-ticket-sticker:hover {transform:translateY(-4px) rotate(0)}
 
 @media (max-width:900px) {
-  .hero-bottom-actions {bottom:105px}
+  .hero-bottom-actions {bottom:80px}
+}
+@media (min-width:821px) and (max-width:900px) {
+  .hero-figma {height:clamp(950px,calc(145px + 100vw),1050px)}
 }
 @media (max-width:600px) {
   .hero-figma {height:clamp(950px,calc(570px + 90vw),1110px)}
