@@ -794,68 +794,68 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   width:auto;height:auto;min-width:0;max-width:none;min-height:52px;
   margin:0;transform:rotate(-2deg)}
 .hero-bottom-actions .hero-ticket-sticker:hover {transform:translateY(-4px) rotate(0)}
-/* About KLBB – one authentic photo, understated viewport reveal. */
-.about-klbb {z-index:8;margin-top:-28px;padding:112px 0 105px;overflow:hidden;
+/* About KLBB: minimalist panoramic photo with a viewport-triggered expansion. */
+.about-klbb {z-index:8;margin-top:-28px;padding:112px 0 100px;overflow:hidden;
   color:#152d80;background:#ffe52c;clip-path:polygon(0 35px,100% 0,100% 100%,0 100%)}
-.about-klbb-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);
-  align-items:center;gap:clamp(45px,6vw,96px)}
-.about-klbb-intro {min-width:0;font:400 14px/1.8 "Sora",sans-serif}
-.about-klbb-kicker {margin:0 0 15px;font:600 12px/1.5 "Sora",sans-serif}
-.about-klbb h2 {margin:0 0 12px;font:700 clamp(42px,5vw,67px)/1.12 "Sora",sans-serif;letter-spacing:-.05em}
-.about-klbb-since {margin:0 0 32px;color:#31529a;font:600 14px/1.5 "Sora",sans-serif}
-.about-klbb-copy p {margin:0 0 18px}
-.about-klbb-copy .about-klbb-lead {font-size:clamp(16px,1.4vw,19px);font-weight:600;line-height:1.68;letter-spacing:-.025em}
-.about-klbb-photo {margin:0;min-width:0;overflow:hidden}
-.about-klbb-photo img {display:block;width:100%;height:auto;aspect-ratio:1.16;object-fit:cover;object-position:center;background:#d2c976}
-.about-klbb-photo figcaption {padding-top:11px;font:500 11px/1.4 "Sora",sans-serif;color:#31529a}
-.about-klbb-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,82px);
+.about-klbb-heading {max-width:920px}
+.about-klbb-heading-top {display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:18px}
+.about-klbb-kicker {margin:0;font:600 12px/1.5 "Sora",sans-serif}
+.about-klbb-since {flex:none;color:#31529a;font:600 12px/1.5 "Sora",sans-serif}
+.about-klbb h2 {margin:0 0 21px;font:700 clamp(44px,5.2vw,72px)/1.08 "Sora",sans-serif;letter-spacing:-.055em}
+.about-klbb-lead {max-width:880px;margin:0;font:500 clamp(16px,1.6vw,21px)/1.65 "Sora",sans-serif;letter-spacing:-.02em}
+.about-klbb-visual {margin:47px 0 0}
+.about-klbb-media {position:relative;overflow:hidden;clip-path:inset(9% 10%);transform:scale(.96);
+  transition:clip-path 1.15s cubic-bezier(.22,1,.36,1),transform 1.15s cubic-bezier(.22,1,.36,1)}
+.about-klbb-visual.is-visible .about-klbb-media {clip-path:inset(0);transform:scale(1)}
+.about-klbb-media img {display:block;width:100%;aspect-ratio:2.25;object-fit:cover;object-position:center 48%;
+  transform:scale(1.12);transition:transform 1.65s cubic-bezier(.22,1,.36,1);background:#cfc57f}
+.about-klbb-visual.is-visible img {transform:scale(1)}
+.about-klbb-media::after {content:"";position:absolute;inset:40% 0 0;pointer-events:none;
+  background:linear-gradient(transparent,#051744a6)}
+.about-klbb-image-text {position:absolute;left:clamp(22px,4.2vw,60px);bottom:clamp(20px,3vw,38px);z-index:1;
+  margin:0;color:#fff;font:700 clamp(19px,2.3vw,32px)/1.25 "Sora",sans-serif;
+  letter-spacing:-.045em;opacity:0;transform:translateY(18px);
+  transition:opacity .65s .55s,transform .65s .55s}
+.about-klbb-visual.is-visible .about-klbb-image-text {opacity:1;transform:translateY(0)}
+.about-klbb-visual figcaption {margin-top:10px;color:#31529a;font:500 11px/1.4 "Sora",sans-serif}
+.about-klbb-visual.reveal {opacity:1;transform:none}
+.about-klbb h2.reveal {transition-delay:.09s}
+.about-klbb-lead.reveal {transition-delay:.18s}
+.about-klbb-story {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);
   margin-top:48px}
-.about-klbb-details p {margin:0;font:400 14px/1.8 "Sora",sans-serif}
-.about-klbb-details strong {font-weight:700}
-.about-klbb-finale {display:flex;align-items:center;justify-content:space-between;gap:25px;
-  margin-top:39px;padding-top:24px;border-top:1px solid #152d8054}
-.about-klbb-finale p {margin:0;max-width:800px;font:600 clamp(17px,1.7vw,22px)/1.5 "Sora",sans-serif;letter-spacing:-.02em}
-.about-klbb-finale span {flex-shrink:0;color:#d72d75;font:700 16px/1.3 "Sora",sans-serif}
-/* Existing IntersectionObserver adds .is-visible once an element enters the viewport. */
-.about-klbb-kicker.reveal {transition-delay:.03s}
-.about-klbb h2.reveal {transition-delay:.11s}
-.about-klbb-since.reveal {transition-delay:.2s}
-.about-klbb-copy.reveal {transition-delay:.29s}
-.about-klbb-photo.reveal {opacity:1;transform:none}
-.about-klbb-photo img {clip-path:inset(0 100% 0 0);transform:scale(1.09);
-  transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.about-klbb-photo.is-visible img {clip-path:inset(0);transform:scale(1)}
-.about-klbb-photo figcaption {opacity:0;transform:translateY(8px);transition:opacity .45s .65s,transform .45s .65s}
-.about-klbb-photo.is-visible figcaption {opacity:1;transform:none}
+.about-klbb-story p {margin:0;font:400 14px/1.8 "Sora",sans-serif}
+.about-klbb-story strong {font-weight:700}
+.about-klbb-ending {display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin-top:42px;padding-top:22px;border-top:1px solid #152d8040}
+.about-klbb-ending p {max-width:740px;margin:0;font:600 clamp(17px,1.7vw,22px)/1.5 "Sora",sans-serif;letter-spacing:-.02em}
+.about-klbb-ending span {flex:none;color:#d72d75;font:700 15px/1.5 "Sora",sans-serif}
 @media (max-width:900px) {
-  .about-klbb {padding:95px 0 88px}
-  .about-klbb-layout {grid-template-columns:1fr;gap:27px}
-  .about-klbb h2 {font-size:clamp(42px,7.5vw,60px)}
-  .about-klbb-since {margin-bottom:23px}
-  .about-klbb-intro {max-width:730px}
-  .about-klbb-photo {max-width:740px}
-  .about-klbb-photo img {aspect-ratio:1.65}
-  .about-klbb-details {margin-top:32px}
+  .about-klbb {padding:96px 0 88px}
+  .about-klbb-visual {margin-top:34px}
+  .about-klbb-media img {aspect-ratio:1.9}
+  .about-klbb-story {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin-top:34px}
 }
 @media (max-width:600px) {
-  .about-klbb {margin-top:-20px;padding:83px 0 80px;clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}
-  .about-klbb-layout {gap:22px}
-  .about-klbb-intro {font-size:13px;line-height:1.78}
-  .about-klbb-kicker {font-size:11px;margin-bottom:12px}
-  .about-klbb h2 {font-size:clamp(38px,10.5vw,52px);letter-spacing:-.045em}
-  .about-klbb-since {font-size:13px;margin-bottom:21px}
-  .about-klbb-copy .about-klbb-lead {font-size:16px;line-height:1.6}
-  .about-klbb-photo img {aspect-ratio:1.42}
-  .about-klbb-photo figcaption {font-size:10px;padding-top:7px}
-  .about-klbb-details {grid-template-columns:1fr;gap:16px;margin-top:25px}
-  .about-klbb-details p {font-size:13px;line-height:1.78}
-  .about-klbb-finale {display:block;margin-top:28px;padding-top:20px}
-  .about-klbb-finale p {font-size:16px}
-  .about-klbb-finale span {display:block;margin-top:12px;font-size:14px}
+  .about-klbb {margin-top:-20px;padding:82px 0 80px;clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}
+  .about-klbb-heading-top {gap:14px;margin-bottom:13px}
+  .about-klbb-kicker {font-size:10px}
+  .about-klbb-since {font-size:10px}
+  .about-klbb h2 {margin-bottom:16px;font-size:clamp(38px,10.7vw,52px)}
+  .about-klbb-lead {font-size:15px;line-height:1.7}
+  .about-klbb-visual {margin-top:27px}
+  .about-klbb-media {clip-path:inset(8% 7%)}
+  .about-klbb-media img {aspect-ratio:1.18}
+  .about-klbb-image-text {left:18px;right:15px;bottom:17px;font-size:18px}
+  .about-klbb-visual figcaption {font-size:10px;margin-top:8px}
+  .about-klbb-story {grid-template-columns:1fr;gap:17px;margin-top:26px}
+  .about-klbb-story p {font-size:13px;line-height:1.78}
+  .about-klbb-ending {display:block;margin-top:28px;padding-top:18px}
+  .about-klbb-ending p {font-size:16px}
+  .about-klbb-ending span {display:block;margin-top:12px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce) {
-  .about-klbb-photo.reveal {opacity:1}
-  .about-klbb-photo img {clip-path:none;transform:none;transition:none}
-  .about-klbb-photo figcaption {opacity:1;transform:none;transition:none}
-  .about-klbb .reveal {transition:none;transition-delay:0s}
+  .about-klbb .reveal {opacity:1;transform:none;transition:none}
+  .about-klbb-media {clip-path:none;transform:none;transition:none}
+  .about-klbb-media img {transform:none;transition:none}
+  .about-klbb-image-text {opacity:1;transform:none;transition:none}
 }
