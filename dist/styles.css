@@ -778,8 +778,8 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 
 /* Hero: countdown directly above the ticket action. */
 .hero-figma {height:clamp(950px,68vw,1050px)}
-.hero-bottom-actions {position:absolute;z-index:12;left:50%;bottom:42px;
-  display:flex;flex-direction:column;align-items:center;gap:19px;width:max-content;
+.hero-bottom-actions {position:absolute;z-index:12;left:50%;bottom:85px;
+  display:flex;flex-direction:column;align-items:center;gap:16px;width:max-content;
   max-width:calc(100% - 24px);transform:translateX(-50%)}
 .hero-countdown {text-align:center;color:#fff;font-family:"Sora",sans-serif;pointer-events:none}
 .hero-countdown-kicker {margin:0 0 13px;font:700 clamp(15px,1.25vw,19px)/1.3 "Sora",sans-serif}
@@ -794,6 +794,21 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   width:auto;height:auto;min-width:0;max-width:none;min-height:52px;
   margin:0;transform:rotate(-2deg)}
 .hero-bottom-actions .hero-ticket-sticker:hover {transform:translateY(-4px) rotate(0)}
+
+@media (max-width:900px) {
+  .hero-bottom-actions {bottom:105px}
+}
+@media (max-width:600px) {
+  .hero-figma {height:clamp(950px,calc(570px + 90vw),1110px)}
+  .hero-bottom-actions {bottom:185px;gap:14px}
+  .hero-countdown-kicker {font-size:13px;margin-bottom:10px}
+  .hero-countdown-grid {gap:5px}
+  .hero-countdown-grid strong {min-width:clamp(49px,14vw,63px);height:clamp(52px,14vw,63px);
+    padding:0 3px;font-size:clamp(22px,6vw,29px);border-radius:8px}
+  .hero-countdown-grid small {font-size:8px}
+  .hero-countdown-grid>i {font-size:22px;line-height:58px}
+}
+
 /* About KLBB — editorial split, clean typography, subtle scroll reveals. */
 /* Original KLBB Hero ornaments; keep them outside the reading column. */
 .about-klbb>.container {position:relative;z-index:1}
