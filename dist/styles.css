@@ -804,8 +804,11 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 .about-klbb-lead {font-weight:600;font-size:clamp(17px,1.6vw,21px);line-height:1.65}
 .about-klbb-paragraph.reveal {opacity:1;transform:none}
 .about-klbb-paragraph p {margin:0;clip-path:inset(0 0 100% 0)}
-.about-klbb-paragraph.is-visible p {animation:about-klbb-lines 1.45s steps(var(--lines,5),end) both}
-@keyframes about-klbb-lines {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.about-klbb-paragraph.is-visible p {animation:about-klbb-lines 1.65s cubic-bezier(.25,.65,.25,1) both}
+@keyframes about-klbb-lines {
+  from {clip-path:inset(0 0 100% 0);opacity:.65;transform:translateY(12px)}
+  to {clip-path:inset(0);opacity:1;transform:translateY(0)}
+}
 .about-klbb-hashtag {margin:12px 0 0;color:#d72d75;font:700 17px/1.5 "Sora",sans-serif}
 @media (max-width:600px) {
   .about-klbb {padding:78px 0 85px}
