@@ -795,7 +795,7 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   margin:0;transform:rotate(-2deg)}
 .hero-bottom-actions .hero-ticket-sticker:hover {transform:translateY(-4px) rotate(0)}
 /* About KLBB — editorial split, clean typography, subtle scroll reveals. */
-.about-klbb {z-index:8;padding:112px 0 105px;background:#ffe52c;color:#152d80}
+.about-klbb {z-index:8;padding:112px 0 105px;background:#ffe52c;color:#152d80;scroll-margin-top:110px}
 .about-klbb-grid {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
   gap:clamp(56px,7vw,112px);align-items:start}
 .about-klbb-intro {position:sticky;top:140px;padding-top:5px}
