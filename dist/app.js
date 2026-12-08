@@ -48,18 +48,6 @@
     if (!header.contains(event.target) && menuToggle.getAttribute("aria-expanded") === "true") closeMenu();
   });
 
-  // Match reveal steps to the lines actually wrapped on each device.
-  const aboutParagraphs = document.querySelectorAll(".about-klbb-paragraph");
-  function syncAboutLineCount() {
-    aboutParagraphs.forEach((wrap) => {
-      const p = wrap.querySelector("p");
-      const lines = Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight));
-      wrap.style.setProperty("--lines", Math.max(1, lines));
-    });
-  }
-  syncAboutLineCount();
-  document.fonts?.ready.then(syncAboutLineCount);
-
   const reveals = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     reveals.forEach((el) => el.classList.add("is-visible"));
@@ -155,7 +143,7 @@
     }
   }
   window.addEventListener("scroll", requestUpdate, { passive:true });
-  window.addEventListener("resize", () => { updateLineupPin(); syncAboutLineCount(); requestUpdate(); });
+  window.addEventListener("resize", () => { updateLineupPin(); requestUpdate(); });
   updateVideoFrame();
 
   // DWP-inspired lineup: the artist cutout floats beside the pointer and
