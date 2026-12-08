@@ -794,39 +794,57 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   width:auto;height:auto;min-width:0;max-width:none;min-height:52px;
   margin:0;transform:rotate(-2deg)}
 .hero-bottom-actions .hero-ticket-sticker:hover {transform:translateY(-4px) rotate(0)}
-/* Centered About KLBB copy over the aftermovie; uses existing scroll observer. */
+/* The whole KLBB story unfolds over the sticky aftermovie as visitors scroll. */
+.story-scroll {height:520svh}
+.story-scroll .story-pin {position:sticky;top:0;height:100svh}
+.story-scroll .story-video-shell {transform:none!important;border-radius:0!important}
 .story-video-shell::after {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse at center,#050d35b8 0%,#050d3588 50%,#050d3533 100%)}
+  background:linear-gradient(90deg,#0611379c,#0611379c),linear-gradient(0deg,#06113785,transparent 70%)}
 .story-about {position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;padding:100px 24px 65px;text-align:center;
+  justify-content:center;align-items:center;padding:100px 24px 60px;text-align:center;
   color:#fff;pointer-events:none;font-family:"Sora",sans-serif}
-.story-about.reveal {opacity:1;transform:none}
-.story-about-kicker,.story-about h2,.story-about-hashtag {opacity:0;transform:translateY(22px);
-  transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.story-about-kicker {margin:0 0 17px;font-size:clamp(11px,1vw,14px);font-weight:600;line-height:1.6}
-.story-about h2 {margin:0 0 24px;font-size:clamp(40px,5.5vw,76px);font-weight:700;
-  line-height:1.12;letter-spacing:-.055em;text-shadow:0 3px 22px #0109239c}
-.story-about-lines {max-width:100%}
-.story-about-line {margin:2px 0;overflow:hidden;font-size:clamp(23px,3vw,41px);
-  font-weight:600;line-height:1.38;letter-spacing:-.045em;text-shadow:0 3px 17px #000b}
-.story-about-line span {display:block;opacity:0;transform:translateY(115%);
-  transition:opacity .66s ease,transform .78s cubic-bezier(.2,.8,.2,1)}
-.story-about-hashtag {margin:27px 0 0;color:#ffe52c;font-size:clamp(13px,1.4vw,18px);font-weight:700}
-.story-about.is-visible .story-about-kicker {opacity:1;transform:none;transition-delay:.15s}
-.story-about.is-visible h2 {opacity:1;transform:none;transition-delay:.36s}
-.story-about.is-visible .story-about-line span {opacity:1;transform:none}
-.story-about.is-visible .story-about-line:nth-child(1) span {transition-delay:.68s}
-.story-about.is-visible .story-about-line:nth-child(2) span {transition-delay:.99s}
-.story-about.is-visible .story-about-line:nth-child(3) span {transition-delay:1.3s}
-.story-about.is-visible .story-about-hashtag {opacity:1;transform:none;transition-delay:1.68s}
+.story-about-heading {flex:none}
+.story-about-kicker {margin:0 0 12px;font:600 clamp(11px,1vw,14px)/1.6 "Sora",sans-serif}
+.story-about h2 {margin:0 0 20px;font:700 clamp(40px,5.2vw,70px)/1.12 "Sora",sans-serif;letter-spacing:-.055em}
+.story-about-scenes {position:relative;width:min(100%,940px);height:clamp(270px,38svh,380px)}
+.story-about-scene {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(15px);
+  transition:opacity .38s ease,transform .45s ease,visibility 0s .45s}
+.story-about-scene.is-active {opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.story-about-text {margin:0;font:500 clamp(19px,2vw,26px)/1.55 "Sora",sans-serif;letter-spacing:-.025em;text-shadow:0 2px 20px #0008}
+.story-about-line {display:block;overflow:hidden}
+.story-about-line>span {display:block;transform:translateY(115%);transition:transform .72s cubic-bezier(.2,.8,.2,1)}
+.story-about-scene.is-active .story-about-line>span {transform:none}
+.story-about-line:nth-child(1)>span {transition-delay:.08s}
+.story-about-line:nth-child(2)>span {transition-delay:.24s}
+.story-about-line:nth-child(3)>span {transition-delay:.4s}
+.story-about-line:nth-child(4)>span {transition-delay:.56s}
+.story-about-closing {font-weight:700;font-size:clamp(25px,3vw,38px)}
+.story-about-hashtag {margin:20px 0 0;color:#ffe52c;font:700 clamp(14px,1.5vw,19px)/1.3 "Sora",sans-serif;
+  opacity:0;transform:translateY(12px);transition:opacity .5s .64s,transform .5s .64s}
+.story-about-scene.is-active .story-about-hashtag {opacity:1;transform:none}
+.story-about-counter {margin:0;font:700 12px/1.5 "Sora",sans-serif;letter-spacing:.09em;color:#ffe52c}
+.story-about-scroll-hint {margin-left:17px;font-weight:500;letter-spacing:0;color:#e1e7ff}
 @media (max-width:600px) {
-  .story-about {padding:100px 17px 65px}
-  .story-about-kicker {max-width:310px;font-size:10px;margin-bottom:14px}
-  .story-about h2 {font-size:clamp(36px,10.5vw,48px);margin-bottom:24px}
-  .story-about-line {font-size:clamp(20px,5.6vw,27px);margin:5px 0;line-height:1.4}
-  .story-about-hashtag {font-size:13px;margin-top:23px}
+  .story-scroll {height:520svh}
+  .story-about {padding:92px 16px 45px}
+  .story-about-kicker {font-size:10px}
+  .story-about h2 {font-size:clamp(35px,9.3vw,45px);margin-bottom:18px}
+  .story-about-scenes {height:clamp(335px,42svh,420px)}
+  .story-about-text {font-size:clamp(16px,4vw,19px);line-height:1.55}
+  .story-about-closing {font-size:clamp(20px,5.1vw,25px)}
+  .story-about-hashtag {font-size:14px}
+  .story-about-counter {font-size:10px}
+  .story-about-scroll-hint {margin-left:10px}
 }
 @media (prefers-reduced-motion:reduce) {
-  .story-about-kicker,.story-about h2,.story-about-hashtag,.story-about-line span {
-    opacity:1;transform:none;transition:none}
+  .story-scroll {height:auto}
+  .story-scroll .story-pin {position:relative;height:auto}
+  .story-scroll .story-video-shell {height:auto;min-height:100svh;padding-bottom:30px}
+  .story-video {position:absolute;inset:0}
+  .story-about {position:relative;min-height:100svh;pointer-events:auto}
+  .story-about-scenes {height:auto}
+  .story-about-scene,.story-about-scene.is-active {position:relative;visibility:visible;opacity:1;transform:none;transition:none;margin-bottom:22px}
+  .story-about-line>span,.story-about-hashtag {transform:none;opacity:1;transition:none}
+  .story-about-counter {display:none}
 }
