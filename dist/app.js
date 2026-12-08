@@ -83,10 +83,12 @@
     });
   }
 
-  // Aftermovie runs on its own; scrolling affects only the video frame's size.
+  // The same aftermovie carries the five original KLBB story paragraphs.
   const storyScroll = document.getElementById("storyScroll");
   const storyVideo = document.getElementById("storyVideo");
-  const storyShell = document.getElementById("storyVideoShell");
+  const storyScenes = [...document.querySelectorAll("[data-story-scene]")];
+  const storyStep = document.getElementById("storyAboutStep");
+  let activeStory = -1;
   const lineupSection = document.querySelector(".lineup-cover-stack > .lineup");
   const rundownSection = document.getElementById("schedule");
   let rafPending = false;
@@ -128,13 +130,15 @@
       rundownSection.style.setProperty("--rundown-content-offset", ((1 - coverProgress) * 38).toFixed(1) + "px");
     }
     const rect = storyScroll.getBoundingClientRect();
-    const distance = Math.max(1, rect.height - window.innerHeight);
-    const progress = clamp(-rect.top / distance, 0, 1);
-    if (!reduceMotion) {
-      const eased = progress * progress * (3 - 2 * progress);
-      const shrink = window.innerWidth <= 600 ? .045 : .09;
-      storyShell.style.setProperty("--video-scale", (1 - eased * shrink).toFixed(4));
-      storyShell.style.setProperty("--video-radius", (eased * (window.innerWidth <= 600 ? 18 : 30)).toFixed(1) + "px");
+    if (!reduceMotion && rect.top < innerHeight * .7 && rect.bottom > innerHeight * .3) {
+      const progress = clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, .999999);
+      const next = Math.min(storyScenes.length - 1, Math.floor(progress * storyScenes.length));
+      if (next !== activeStory) {
+        storyScenes[activeStory]?.classList.remove("is-active");
+        storyScenes[next].classList.add("is-active");
+        storyStep.textContent = String(next + 1).padStart(2, "0");
+        activeStory = next;
+      }
     }
   }
   function requestUpdate() {
