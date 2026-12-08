@@ -802,16 +802,16 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 .about-ornament-spark-pink {width:clamp(42px,5vw,76px);right:3%;top:7%}
 .about-ornament-spark-blue {width:clamp(33px,3.4vw,55px);left:2%;top:49%;animation-delay:-1.7s}
 .about-ornament-thunder {width:clamp(65px,8vw,110px);right:-38px;top:57%;opacity:.85;animation-delay:-1s}
-.about-ornament-plant {width:clamp(155px,18vw,245px);left:-90px;bottom:-56px;opacity:.75;animation:none}
+.about-ornament-plant {width:clamp(155px,18vw,240px);left:-170px;bottom:-95px;opacity:.75;animation:none}
 @media (max-width:900px) {
   .about-ornament-thunder {width:75px;right:-34px;top:64%}
-  .about-ornament-plant {width:170px;left:-80px;bottom:-45px}
+  .about-ornament-plant {width:170px;left:-126px;bottom:-85px}
 }
 @media (max-width:600px) {
   .about-ornament-spark-pink {width:36px;top:4%;right:4%}
   .about-ornament-spark-blue {width:29px;left:0;top:52%}
   .about-ornament-thunder {width:53px;right:-23px;top:72%;opacity:.72}
-  .about-ornament-plant {width:124px;left:-76px;bottom:-36px;opacity:.65}
+  .about-ornament-plant {display:none}
 }
 @media (prefers-reduced-motion:reduce) {.about-klbb-ornament {animation:none}}
 
