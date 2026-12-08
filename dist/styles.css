@@ -840,8 +840,7 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
 .about-klbb-kicker {margin:0 0 22px;font:600 12px/1.6 "Sora",sans-serif}
 .about-klbb-heading {max-width:490px;margin:0 0 30px;
   font:800 clamp(52px,5.6vw,80px)/1.05 "Sora",sans-serif;letter-spacing:-.055em}
-.about-klbb-heading span {display:block;color:#f33683;-webkit-text-stroke:1px #152d80;
-  text-shadow:4px 5px 0 #152d80}
+.about-klbb-heading span {display:block;color:#f33683}
 .about-klbb-since {display:inline-block;margin:0;
   font:600 14px/1.5 "Sora",sans-serif}
 .about-klbb-copy {max-width:710px}
@@ -872,7 +871,6 @@ button:focus-visible,a:focus-visible { outline:3px solid var(--yellow); outline-
   .about-klbb-grid {gap:30px}
   .about-klbb-kicker {font-size:11px}
   .about-klbb-heading {font-size:clamp(40px,10.4vw,53px)}
-  .about-klbb-heading span {text-shadow:3px 4px 0 #152d80}
   .about-klbb-since {font-size:12px}
   .about-klbb-paragraph {font-size:13px;line-height:1.8;margin-bottom:25px}
   .about-klbb-lead {font-size:16px;line-height:1.67}
