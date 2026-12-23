@@ -1,0 +1,27 @@
+/* KLBB preview only. Independent of the existing festival layout. */
+.artist-cta[hidden],.artist-dialog [hidden]{display:none!important}
+.artist-cta{position:fixed;z-index:45;inset:auto max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) auto;width:124px;transform-origin:bottom right;animation:artist-arrive .65s both}
+.artist-cta__open{position:relative;display:block;width:100%;aspect-ratio:9/14;overflow:hidden;isolation:isolate;padding:0;border:2px solid #ffe35b;border-radius:17px;background:#102864;color:white;box-shadow:0 12px 30px #0b183b70;cursor:pointer;transition:transform .22s,box-shadow .22s}
+.artist-cta__open::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,#071538df);pointer-events:none}
+.artist-cta__teaser{width:100%;height:100%;display:block;object-fit:cover}
+.artist-cta__label,.artist-cta__play,.artist-cta__invite{position:absolute;z-index:1}
+.artist-cta__label{top:8px;left:7px;max-width:calc(100% - 32px);padding:4px 6px;border-radius:5px;background:#10204a;color:#fff;font:700 10px/1.2 Sora,sans-serif;white-space:nowrap}
+.artist-cta__play{top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffe35b;color:#152d62;font-size:13px}
+.artist-cta__invite{inset:auto 5px 9px;font:800 12px/1.25 Sora,sans-serif;text-align:center}
+.artist-cta__dismiss,.artist-dialog__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#10204a;color:#fff;font:600 25px/1 Sora,sans-serif;cursor:pointer}
+.artist-cta__dismiss{position:absolute;z-index:2;top:-13px;right:-12px;background:transparent;text-shadow:0 1px 2px #000}
+.artist-cta__dismiss::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#10204a;z-index:-1}
+.artist-dialog{box-sizing:border-box;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:14px;border:2px solid #ffe35b;border-radius:21px;background:#10204a;color:#fff;box-shadow:0 20px 65px #0008;overflow:auto;transform-origin:center}
+.artist-dialog[open]{animation:artist-arrive .35s both}
+.artist-dialog::backdrop{background:#071334d3}
+.artist-dialog__top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.artist-dialog__label{padding:5px 8px;border-radius:5px;background:#274075;font:700 11px/1.3 Sora,sans-serif}
+.artist-dialog__close{background:#274075;flex:0 0 44px}
+.artist-dialog h2{margin:3px 0 10px;color:#ffe35b;font:800 clamp(20px,5vw,26px)/1.2 Sora,sans-serif}
+.artist-dialog video{display:block;width:100%;height:min(53dvh,470px);object-fit:contain;border-radius:12px;background:#071334}
+.artist-dialog__tickets{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:12px;padding:0 14px;border:0;border-radius:11px;background:#ffe35b;color:#11245a;font:800 14px Sora,sans-serif;cursor:pointer}
+.artist-cta button:focus-visible,.artist-dialog button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.artist-cta__open:hover{transform:translateY(-4px) scale(1.045);box-shadow:0 15px 32px #0b183b90}}
+@media(max-width:640px){.artist-cta{width:94px;inset:auto max(15px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) auto}.artist-cta__open{border-radius:13px}.artist-cta__invite{font-size:10px}.artist-cta__label{top:7px;left:4px;padding:3px 4px;font-size:9px}.artist-cta__play{width:30px;height:30px}}
+@keyframes artist-arrive{0%{opacity:0;transform:translateY(10px) scale(.68)}67%{opacity:1;transform:translateY(0) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.artist-cta,.artist-dialog[open]{animation:none}.artist-cta__open{transition:none}.artist-cta__open:hover{transform:none}}

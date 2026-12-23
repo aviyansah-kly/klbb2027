@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="food-market.css?v=grid4x2-20261103">
   <script src="tenant-data.js?v=klbb-tenant-20261103" defer></script>
   <script src="app.js?v=about-smooth-20261208" defer></script>
+  <link rel="stylesheet" href="artist-cta.css">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -409,5 +410,24 @@
     <button class="ticket-dialog-action" id="ticketDone" type="button">Mengerti</button>
   </dialog>
 
+  <!-- Preview-only simulation. The card stays hidden when the approved preview asset is absent. -->
+  <aside class="artist-cta" id="artistCta" aria-label="Video ajakan KLBB" hidden>
+    <button class="artist-cta__open" type="button" aria-haspopup="dialog" aria-controls="artistDialog" aria-label="Putar video ajakan KLBB dengan suara">
+      <video class="artist-cta__teaser" data-src="assets/artist-invitation-loop.mp4" preload="none" playsinline muted loop aria-hidden="true"></video>
+      <span class="artist-cta__label">Simulasi AI</span>
+      <span class="artist-cta__play" aria-hidden="true">▶</span>
+      <span class="artist-cta__invite">Yuk, ke KLBB!</span>
+    </button>
+    <button class="artist-cta__dismiss" type="button" aria-label="Sembunyikan video ajakan">×</button>
+  </aside>
+  <dialog class="artist-dialog" id="artistDialog" aria-labelledby="artistDialogTitle">
+    <div class="artist-dialog__top"><span class="artist-dialog__label">Simulasi AI · Belum disetujui artis</span><button class="artist-dialog__close" type="button" aria-label="Tutup video" autofocus>×</button></div>
+    <h2 id="artistDialogTitle">Yuk, ke KLBB!</h2>
+    <video data-src="assets/artist-invitation.mp4" preload="none" playsinline controls aria-label="Video simulasi ajakan KLBB"></video>
+    <p class="artist-dialog__error" role="status" hidden>Video belum bisa diputar. Kamu tetap bisa cek info tiket.</p>
+    <button class="artist-dialog__tickets" type="button" aria-haspopup="dialog" aria-controls="ticketDialog">Beli Tiket <span aria-hidden="true">↗</span></button>
+  </dialog>
+
+  <script src="artist-cta.js" defer></script>
 </body>
 </html>
